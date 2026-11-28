@@ -1,177 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Join the Chamber - Kampala Chamber of Commerce</title>
-  <meta name="description" content="Join the Kampala Chamber of Commerce. Choose your membership level and become part of Kampala's business community.">
-  <meta name="author" content="Atukunda Jacob">
-  <meta property="og:title" content="Join the Kampala Chamber of Commerce">
-  <meta property="og:description" content="Become a member of the Kampala Chamber of Commerce. NP, Bronze, Silver and Gold membership levels available.">
-  <meta property="og:image" content="https://atukunda-jacob.github.io/wdd231/chamber/images/hero.jpg">
-  <meta property="og:url" content="https://atukunda-jacob.github.io/wdd231/chamber/join.html">
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/normalize.css">
-  <link rel="stylesheet" href="styles/small.css">
-  <link rel="stylesheet" href="styles/larger.css">
-  <script src="scripts/chamber.js" defer></script>
-  <script src="scripts/join.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join the Chamber | Kampala Chamber of Commerce</title>
+<meta name="description" content="Join the Kampala Chamber of Commerce">
+<link rel="stylesheet" href="styles/small.css">
+<link rel="stylesheet" href="styles/larger.css">
+<script src="scripts/chamber.js" defer></script>
+<script src="scripts/join.js" defer></script>
 </head>
 <body>
-  <header>
-    <img src="images/logo.png" alt="Kampala Chamber of Commerce Logo" width="60" height="60">
-    <span>Kampala Chamber of Commerce</span>
-    <button id="menu" aria-label="Open menu">☰</button>
-  </header>
+<header>
+<img src="images/logo.png" alt="Logo" width="50" height="50">
+<span>Kampala Chamber of Commerce</span>
+<button id="menu" aria-label="Menu">☰</button>
+</header>
+<nav>
+<ul id="nav-list">
+<li><a href="index.html">Home</a></li>
+<li><a href="directory.html">Directory</a></li>
+<li><a href="join.html" class="active">Join</a></li>
+<li><a href="discover.html">Discover</a></li>
+</ul>
+</nav>
 
-  <nav id="nav">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="directory.html">Directory</a></li>
-      <li><a href="join.html" class="active">Join</a></li>
-      <li><a href="discover.html">Discover</a></li>
-    </ul>
-  </nav>
+<main class="join-layout">
+<h1>Join the Chamber</h1>
 
-  <main class="join-layout">
-    <h1>Join the Chamber</h1>
+<form class="join-form" method="get" action="thankyou.html">
+<label>First Name <input type="text" name="firstName" title="First Name" autocomplete="given-name" required></label>
+<label>Last Name <input type="text" name="lastName" title="Last Name" autocomplete="family-name" required></label>
+<label>Organizational Title <input type="text" name="orgTitle" title="Organizational Title" autocomplete="organization-title" pattern="[A-Za-z\s\-]{7,}"></label>
+<label>Email <input type="email" name="email" title="Email" autocomplete="email" placeholder="example@email.com" required></label>
+<label>Mobile Phone <input type="tel" name="phone" title="Mobile Phone" autocomplete="tel" required></label>
+<label>Organization Name <input type="text" name="orgName" title="Organization Name" autocomplete="organization" required></label>
 
-    <!-- ============ FORM ============ -->
-    <form method="get" action="thankyou.html" class="join-form">
-      <label for="firstName">First Name</label>
-      <input type="text" id="firstName" name="firstName" title="First Name" autocomplete="given-name" required>
+<fieldset>
+<legend>Membership Level</legend>
+<label><input type="radio" name="membership" value="NP"> NP Membership</label>
+<label><input type="radio" name="membership" value="Bronze"> Bronze Membership</label>
+<label><input type="radio" name="membership" value="Silver"> Silver Membership</label>
+<label><input type="radio" name="membership" value="Gold"> Gold Membership</label>
+</fieldset>
 
-      <label for="lastName">Last Name</label>
-      <input type="text" id="lastName" name="lastName" title="Last Name" autocomplete="family-name" required>
+<label>Organization Description <textarea name="description" title="Organization Description" rows="4"></textarea></label>
+<input type="hidden" name="timestamp" id="timestamp">
+<input type="submit" value="Join the Chamber">
+</form>
 
-      <label for="title">Organizational Title</label>
-      <input type="text" id="title" name="title" title="Organizational Title" autocomplete="organization-title" pattern="[A-Za-z\s\-]{7,}">
+<section class="membership-levels">
+<h2>Membership Levels</h2>
 
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" title="Email" autocomplete="email" placeholder="example@email.com" required>
+<div class="membership-card">
+<h3>NP Membership</h3>
+<p>Free. Events and networking.</p>
+<button type="button" data-dialog="dialog-np">Learn More</button>
+</div>
 
-      <label for="phone">Mobile Phone</label>
-      <input type="tel" id="phone" name="phone" title="Mobile Phone" autocomplete="tel" required>
+<div class="membership-card">
+<h3>Bronze Membership</h3>
+<p>UGX 150,000/year. Events + training.</p>
+<button type="button" data-dialog="dialog-bronze">Learn More</button>
+</div>
 
-      <label for="business">Organization Name</label>
-      <input type="text" id="business" name="business" title="Organization Name" autocomplete="organization" required>
+<div class="membership-card">
+<h3>Silver Membership</h3>
+<p>UGX 300,000/year. Bronze + advertising.</p>
+<button type="button" data-dialog="dialog-silver">Learn More</button>
+</div>
 
-      <fieldset>
-        <legend>Membership Level</legend>
-        <label><input type="radio" name="membership" value="NP Membership" required> NP Membership</label>
-        <label><input type="radio" name="membership" value="Bronze Membership"> Bronze Membership</label>
-        <label><input type="radio" name="membership" value="Silver Membership"> Silver Membership</label>
-        <label><input type="radio" name="membership" value="Gold Membership"> Gold Membership</label>
-      </fieldset>
+<div class="membership-card">
+<h3>Gold Membership</h3>
+<p>UGX 600,000/year. Silver + VIP events.</p>
+<button type="button" data-dialog="dialog-gold">Learn More</button>
+</div>
+</section>
 
-      <label for="description">Organization Description</label>
-      <textarea id="description" name="description" title="Organization Description" rows="4"></textarea>
+<dialog id="dialog-np"><h3>NP Membership Benefits</h3><p>Free membership for non-profits. Access to events and networking.</p><button class="close-dialog">Close</button></dialog>
+<dialog id="dialog-bronze"><h3>Bronze Membership Benefits</h3><p>Events, training, and directory listing.</p><button class="close-dialog">Close</button></dialog>
+<dialog id="dialog-silver"><h3>Silver Membership Benefits</h3><p>All Bronze benefits plus advertising and spotlight.</p><button class="close-dialog">Close</button></dialog>
+<dialog id="dialog-gold"><h3>Gold Membership Benefits</h3><p>All Silver benefits plus VIP events and premium advertising.</p><button class="close-dialog">Close</button></dialog>
 
-      <input type="hidden" name="timestamp" id="timestamp">
-      <input type="submit" value="Join the Chamber">
-    </form>
+</main>
 
-    <!-- ============ MEMBERSHIP CARDS ============ -->
-    <section class="membership-levels">
-      <h2>Membership Levels</h2>
-
-      <div class="membership-card card-np">
-        <h3>NP Membership</h3>
-        <p>Free. Events and networking.</p>
-        <button type="button" data-dialog="dialog-np">Learn More</button>
-      </div>
-
-      <div class="membership-card card-bronze">
-        <h3>Bronze Membership</h3>
-        <p>UGX 150,000/year. Events + training.</p>
-        <button type="button" data-dialog="dialog-bronze">Learn More</button>
-      </div>
-
-      <div class="membership-card card-silver">
-        <h3>Silver Membership</h3>
-        <p>UGX 300,000/year. Bronze + advertising.</p>
-        <button type="button" data-dialog="dialog-silver">Learn More</button>
-      </div>
-
-      <div class="membership-card card-gold">
-        <h3>Gold Membership</h3>
-        <p>UGX 600,000/year. Silver + VIP events.</p>
-        <button type="button" data-dialog="dialog-gold">Learn More</button>
-      </div>
-    </section>
-
-    <!-- ============ DIALOGS / MODALS ============ -->
-    <dialog id="dialog-np">
-      <h3>NP Membership Benefits</h3>
-      <ul>
-        <li>Access to monthly networking events</li>
-        <li>Chamber newsletter</li>
-        <li>Community support</li>
-      </ul>
-      <p><strong>Cost:</strong> Free for non-profit organizations</p>
-      <button type="button" class="close-dialog">Close</button>
-    </dialog>
-
-    <dialog id="dialog-bronze">
-      <h3>Bronze Membership Benefits</h3>
-      <ul>
-        <li>All NP benefits</li>
-        <li>Business training workshops</li>
-        <li>Listing in member directory</li>
-        <li>Discounts on events</li>
-      </ul>
-      <p><strong>Cost:</strong> UGX 150,000 per year</p>
-      <button type="button" class="close-dialog">Close</button>
-    </dialog>
-
-    <dialog id="dialog-silver">
-      <h3>Silver Membership Benefits</h3>
-      <ul>
-        <li>All Bronze benefits</li>
-        <li>Advertising on chamber website</li>
-        <li>Social media spotlight</li>
-        <li>Priority event seating</li>
-      </ul>
-      <p><strong>Cost:</strong> UGX 300,000 per year</p>
-      <button type="button" class="close-dialog">Close</button>
-    </dialog>
-
-    <dialog id="dialog-gold">
-      <h3>Gold Membership Benefits</h3>
-      <ul>
-        <li>All Silver benefits</li>
-        <li>VIP access to all events</li>
-        <li>Homepage featured spotlight</li>
-        <li>One-on-one business mentoring</li>
-        <li>Free booth at annual expo</li>
-      </ul>
-      <p><strong>Cost:</strong> UGX 600,000 per year</p>
-      <button type="button" class="close-dialog">Close</button>
-    </dialog>
-  </main>
-
-  <footer>
-    <div>
-      <p><strong>Kampala Chamber of Commerce</strong></p>
-      <p>Plot 12, Kampala Road</p>
-      <p>Kampala, Uganda</p>
-      <p>info@kampalachamber.org</p>
-      <p>+256 700 000 000</p>
-    </div>
-    <div class="social">
-      <a href="https://facebook.com" target="_blank">Facebook</a>
-      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-    </div>
-    <div>
-      <p>WDD 231 Class Project</p>
-      <p>Atukunda Jacob</p>
-      <p>&copy; <span id="currentyear"></span> Kampala Chamber of Commerce</p>
-      <p id="lastModified"></p>
-    </div>
-  </footer>
+<footer>
+<p>Kampala Chamber of Commerce<br>Plot 12, Kampala Road<br>Kampala, Uganda<br>info@kampalachamber.org<br>+256 700 000 000</p>
+<p>WDD 231 Class Project<br>Atukunda Jacob<br>&copy; Kampala Chamber of Commerce</p>
+</footer>
 </body>
 </html>
