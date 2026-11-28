@@ -49,3 +49,21 @@ main h1 { grid-column: 1 / -1; color: #1d4d4d; }
 .not-completed { background-color: #fff; color: #000; }
 
 footer { background: #1d4d4d; color: white; text-align: center; padding: 1rem; margin-top: 1rem; }
+/* JOIN FIX - ADD TO BOTTOM */
+.join-layout { padding: 1rem; max-width: 1200px; margin: 0 auto; }
+.join-form { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 2rem; }
+.join-form label { font-weight: 700; margin-top: 0.75rem; }
+.join-form input[type="text"], .join-form input[type="email"], .join-form input[type="tel"], .join-form textarea { padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; width: 100%; }
+.join-form fieldset { border: 1px solid #ccc; border-radius: 4px; padding: 1rem; margin-top: 1rem; }
+.join-form fieldset label { display: block; font-weight: 400; margin: 0.5rem 0; }
+.join-form input[type="submit"] { background: #0a4a6b; color: white; padding: 1rem; border: none; border-radius: 4px; font-size: 1.1rem; cursor: pointer; margin-top: 1rem; transition: background-color 0.3s ease, transform 0.3s ease; }
+.join-form input[type="submit"]:hover { background: #06324a; transform: scale(1.02); }
+.membership-levels { display: grid; gap: 1rem; }
+.membership-card { background: #fff; border-left: 6px solid #0a4a6b; padding: 1.5rem; border-radius: 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; animation: cardIn 0.6s ease both; }
+.membership-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+.membership-card button { background: #0a4a6b; color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease; }
+.membership-card button:hover { background: #06324a; }
+dialog { border: none; border-radius: 8px; padding: 2rem; max-width: 500px; width: 90%; margin: auto; animation: fadeIn 0.3s ease; }
+dialog::backdrop { background: rgba(0,0,0,0.5); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
