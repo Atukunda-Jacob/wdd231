@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join the Chamber | Kampala Chamber of Commerce</title>
 <meta name="description" content="Join the Kampala Chamber of Commerce">
-<link rel="stylesheet" href="styles/small.css">
-<link rel="stylesheet" href="styles/larger.css">
+<link rel="stylesheet" href="styles/small.css?v=3">
+<link rel="stylesheet" href="styles/larger.css?v=3">
 <script src="scripts/chamber.js" defer></script>
 <script src="scripts/join.js" defer></script>
 </head>
@@ -24,10 +24,8 @@
 <li><a href="discover.html">Discover</a></li>
 </ul>
 </nav>
-
 <main class="join-layout">
 <h1>Join the Chamber</h1>
-
 <form class="join-form" method="get" action="thankyou.html">
 <label>First Name <input type="text" name="firstName" title="First Name" autocomplete="given-name" required></label>
 <label>Last Name <input type="text" name="lastName" title="Last Name" autocomplete="family-name" required></label>
@@ -35,7 +33,6 @@
 <label>Email <input type="email" name="email" title="Email" autocomplete="email" placeholder="example@email.com" required></label>
 <label>Mobile Phone <input type="tel" name="phone" title="Mobile Phone" autocomplete="tel" required></label>
 <label>Organization Name <input type="text" name="orgName" title="Organization Name" autocomplete="organization" required></label>
-
 <fieldset>
 <legend>Membership Level</legend>
 <label><input type="radio" name="membership" value="NP"> NP Membership</label>
@@ -43,47 +40,38 @@
 <label><input type="radio" name="membership" value="Silver"> Silver Membership</label>
 <label><input type="radio" name="membership" value="Gold"> Gold Membership</label>
 </fieldset>
-
 <label>Organization Description <textarea name="description" title="Organization Description" rows="4"></textarea></label>
 <input type="hidden" name="timestamp" id="timestamp">
 <input type="submit" value="Join the Chamber">
 </form>
-
 <section class="membership-levels">
 <h2>Membership Levels</h2>
-
 <div class="membership-card">
 <h3>NP Membership</h3>
 <p>Free. Events and networking.</p>
 <button type="button" data-dialog="dialog-np">Learn More</button>
 </div>
-
 <div class="membership-card">
 <h3>Bronze Membership</h3>
 <p>UGX 150,000/year. Events + training.</p>
 <button type="button" data-dialog="dialog-bronze">Learn More</button>
 </div>
-
 <div class="membership-card">
 <h3>Silver Membership</h3>
 <p>UGX 300,000/year. Bronze + advertising.</p>
 <button type="button" data-dialog="dialog-silver">Learn More</button>
 </div>
-
 <div class="membership-card">
 <h3>Gold Membership</h3>
 <p>UGX 600,000/year. Silver + VIP events.</p>
 <button type="button" data-dialog="dialog-gold">Learn More</button>
 </div>
 </section>
-
 <dialog id="dialog-np"><h3>NP Membership Benefits</h3><p>Free membership for non-profits. Access to events and networking.</p><button class="close-dialog">Close</button></dialog>
 <dialog id="dialog-bronze"><h3>Bronze Membership Benefits</h3><p>Events, training, and directory listing.</p><button class="close-dialog">Close</button></dialog>
 <dialog id="dialog-silver"><h3>Silver Membership Benefits</h3><p>All Bronze benefits plus advertising and spotlight.</p><button class="close-dialog">Close</button></dialog>
 <dialog id="dialog-gold"><h3>Gold Membership Benefits</h3><p>All Silver benefits plus VIP events and premium advertising.</p><button class="close-dialog">Close</button></dialog>
-
 </main>
-
 <footer>
 <p>Kampala Chamber of Commerce<br>Plot 12, Kampala Road<br>Kampala, Uganda<br>info@kampalachamber.org<br>+256 700 000 000</p>
 <p>WDD 231 Class Project<br>Atukunda Jacob<br>&copy; Kampala Chamber of Commerce</p>
