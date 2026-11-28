@@ -5,9 +5,8 @@
   header span { font-size: 1.5rem; }
   main { padding: 2rem; }
   footer { grid-template-columns: 1fr 1fr 1fr; padding: 2rem; }
-  .join-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .join-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
   .join-layout h1 { grid-column: 1 / -1; }
   .join-form { grid-column: 1 / 2; }
   .membership-levels { grid-column: 2 / 3; margin-top: 0; }
-  .membership-card:hover { transform: translateY(-3px); }
 }
