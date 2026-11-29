@@ -3,39 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Uganda | Explore</title>
-<meta name="description" content="Explore all 15 tourist sites in Uganda.">
-<link rel="stylesheet" href="styles/base.css">
-<script src="scripts/main.js" type="module" defer></script>
+<title>Explore Uganda | Explore</title>
+<meta name="description" content="Explore 15 amazing places in Uganda.">
+<meta name="author" content="Atukunda Jacob">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;line-height:1.6;color:#222;background:#f8f8f8}
+header{background:#006400;color:#fff;padding:15px 20px;display:flex;align-items:center;gap:15px}
+header h1{font-size:28px} header p{color:#FFD700;font-weight:bold}
+nav{background:#FFD700;padding:12px 20px;display:flex;gap:20px}
+nav a{color:#000;text-decoration:none;font-weight:bold;padding:5px 10px}
+nav a.active{background:#000;color:#FFD700;border-radius:5px}
+main{max-width:1100px;margin:0 auto;padding:20px}
+section{background:#fff;padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+h2{color:#006400;margin-bottom:12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+select,input{padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+button{background:#006400;color:#fff;border:none;padding:12px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
+.card-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:700px){.card-grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff}
+.card div{padding:15px} .card h3{color:#006400;margin-bottom:8px}
+.badge{display:inline-block;background:#FFD700;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+footer{background:#111;color:#fff;text-align:center;padding:25px}
+footer a{color:#FFD700}
+</style>
 </head>
 <body>
-<header>
-  <h1>Visit Uganda 🇺🇬</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="explore.html" class="active">Explore</a>
-    <a href="plan.html">Plan Trip</a>
-  </nav>
-</header>
+<header><div style="font-size:40px">🇺🇬</div><div><h1>Explore Uganda</h1><p>The Pearl of Africa</p></div></header>
+<nav><a href="index.html">Home</a><a href="explore.html" class="active">Explore</a><a href="attributions.html">Attributions</a></nav>
 <main>
-  <h2>Explore All 15 Places</h2>
-  <label for="filter">Filter by Category:</label>
-  <select id="filter">
-    <option value="all">All</option>
-    <option value="Nature">Nature</option>
-    <option value="Wildlife">Wildlife</option>
-    <option value="Adventure">Adventure</option>
-    <option value="Culture">Culture</option>
-    <option value="Relax">Relax</option>
-  </select>
-  <div id="places-grid"></div>
-
-  <dialog id="place-dialog">
-    <div id="dialog-content"></div>
-    <button id="close-dialog">Close ✖</button>
-  </dialog>
+<section>
+<h2>Explore Uganda - 15 Amazing Places</h2>
+<p>Filter by category or search by name.</p><br>
+<div class="controls">
+<label>Category: <select id="category"><option value="All">All</option><option value="Nature">Nature</option><option value="Wildlife">Wildlife</option><option value="Adventure">Adventure</option><option value="Culture">Culture</option><option value="Relax">Relax</option></select></label>
+<label>Search: <input type="text" id="search" placeholder="e.g. Bwindi"></label>
+<button onclick="filterPlaces()">Filter</button>
+</div>
+<div id="count"></div><br>
+<div class="card-grid" id="grid"></div>
+</section>
 </main>
-<footer><p>&copy; <span id="year"></span> Visit Uganda | <a href="attributions.html">Attributions</a></p></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<footer><p>&copy; 2026 Atukunda Jacob | WDD 231 Final Project</p><p><a href="attributions.html">Attributions</a></p></footer>
+<script>
+const places=[
+{name:"Bwindi Impenetrable Forest",cat:"Nature",desc:"Home to almost half of the world's mountain gorillas. A once-in-a-lifetime trek."},
+{name:"Murchison Falls",cat:"Nature",desc:"Watch the mighty Nile squeeze through a 7-meter gorge and explode into a waterfall."},
+{name:"Queen Elizabeth National Park",cat:"Wildlife",desc:"Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris."},
+{name:"Kidepo Valley National Park",cat:"Wildlife",desc:"Remote wilderness with cheetahs, ostriches and stunning savannah views."},
+{name:"Ziwa Rhino Sanctuary",cat:"Wildlife",desc:"Track white rhinos on foot with expert rangers."},
+{name:"Rwenzori Mountains",cat:"Nature",desc:"Mountains of the Moon - snow-capped peaks, glaciers and alpine lakes."},
+{name:"Lake Bunyonyi",cat:"Relax",desc:"Beautiful terraced hills and 29 islands. Perfect for canoeing and relaxation."},
+{name:"Ssese Islands",cat:"Relax",desc:"84 islands on Lake Victoria with white sand beaches and calm water."},
+{name:"Lake Victoria - Entebbe",cat:"Relax",desc:"Beaches, botanical gardens and sunset boat cruises."},
+{name:"White Water Rafting - Jinja",cat:"Adventure",desc:"Grade 5 rapids on the Nile - the adventure capital of East Africa."},
+{name:"Source of the Nile - Jinja",cat:"Adventure",desc:"Visit where the world's longest river begins its journey."},
+{name:"Sipi Falls",cat:"Adventure",desc:"Three stunning waterfalls on Mt. Elgon with coffee tours and hiking."},
+{name:"Kasubi Tombs",cat:"Culture",desc:"UNESCO site and burial place of Buganda Kings."},
+{name:"Ndere Cultural Centre",cat:"Culture",desc:"Traditional music, dance and food from all tribes of Uganda."},
+{name:"Kabaka's Palace - Mengo",cat:"Culture",desc:"History of Buganda Kingdom and the famous Amin torture chambers."}
+];
+function show(list){
+  document.getElementById('count').innerHTML="<b>Showing "+list.length+" places</b>";
+  document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><div><span class="badge">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p></div></article>`).join('');
+}
+function filterPlaces(){
+  let c=document.getElementById('category').value;
+  let s=document.getElementById('search').value.toLowerCase();
+  let filtered=places.filter(p=>(c==="All"||p.cat===c)&&p.name.toLowerCase().includes(s));
+  show(filtered);
+}
+document.getElementById('category').addEventListener('change',filterPlaces);
+document.getElementById('search').addEventListener('input',filterPlaces);
+show(places);
+</script>
 </body>
 </html>
