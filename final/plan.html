@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Trip</title>
+<link rel="stylesheet" href="styles/base.css">
+</head>
+<body>
+<header><h1>Visit Uganda 🇺🇬</h1><nav><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="plan.html" class="active">Plan Trip</a></nav></header>
+<main>
+<h2>Plan Your Trip</h2>
+<form action="thankyou.html" method="get">
+  <label>Full Name <input type="text" name="name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Which place do you want to visit?
+    <select name="place" required>
+      <option value="">Choose...</option>
+      <option>Bwindi</option><option>Jinja</option><option>Murchison Falls</option><option>Queen Elizabeth</option>
+    </select>
+  </label>
+  <label>Travel Date <input type="date" name="date" required></label>
+  <label>Message <textarea name="message"></textarea></label>
+  <button type="submit">Send My Plan</button>
+</form>
+</main>
+<footer><p>&copy; Visit Uganda</p></footer>
+</body>
+</html>
