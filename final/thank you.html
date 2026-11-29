@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Thank You</title><link rel="stylesheet" href="styles/base.css"></head>
+<body><main><h2>Thank You! 🎉</h2><p>We received your plan:</p><div id="result"></div><a href="index.html">Back Home</a></main>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById('result').innerHTML = `<p><b>Name:</b> ${params.get('name')}</p><p><b>Email:</b> ${params.get('email')}</p><p><b>Place:</b> ${params.get('place')}</p><p><b>Date:</b> ${params.get('date')}</p><p><b>Message:</b> ${params.get('message')}</p>`;
+</script></body></html>
