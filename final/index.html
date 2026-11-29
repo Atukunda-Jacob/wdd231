@@ -3,46 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Uganda | Home</title>
-<meta name="description" content="Discover the best tourist sites in Uganda - gorillas, Nile, waterfalls and culture.">
-<meta name="author" content="Your Name">
-<link rel="stylesheet" href="styles/base.css">
-<script src="scripts/main.js" type="module" defer></script>
+<title>Explore Uganda | Home</title>
+<meta name="description" content="Explore Uganda - Discover gorillas, safaris, Rwenzori mountains, Nile River and culture.">
+<meta name="author" content="Atukunda Jacob">
+<link rel="icon" href="images/favicon.ico">
+<link rel="stylesheet" href="styles/normalize.css">
+<link rel="stylesheet" href="styles/small.css">
+<link rel="stylesheet" href="styles/larger.css">
+<script src="scripts/navigation.js" defer></script>
+<script src="scripts/footer.js" defer></script>
+<script src="scripts/home.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
-  <h1>Visit Uganda 🇺🇬</h1>
-  <button id="menu-btn" aria-label="Open menu">☰</button>
-  <nav id="nav">
-    <a href="index.html" class="active">Home</a>
-    <a href="explore.html">Explore</a>
-    <a href="plan.html">Plan Trip</a>
-  </nav>
+  <img src="images/logo.webp" alt="Explore Uganda Logo" width="60" height="60">
+  <div>
+    <h1>Explore Uganda</h1>
+    <p>The Pearl of Africa</p>
+  </div>
+  <button id="menuBtn" aria-label="Open Menu">☰</button>
 </header>
+
+<nav id="mainNav">
+  <a href="index.html" class="active">Home</a>
+  <a href="explore.html">Explore</a>
+  <a href="attributions.html">Attributions</a>
+</nav>
+
 <main>
   <section class="hero">
-    <img src="images/bwindi.webp" alt="Gorilla in Bwindi Forest" width="1200" height="600" fetchpriority="high">
-    <h2>The Pearl of Africa Awaits You</h2>
-    <p>15 amazing places, one unforgettable trip.</p>
-    <a href="explore.html" class="btn">Explore All Places →</a>
+    <img src="images/hero-gorilla.webp" alt="Mountain Gorilla in Bwindi Impenetrable Forest, Uganda" width="1200" height="600">
+    <div class="hero-text">
+      <h2>The Pearl of Africa Awaits You</h2>
+      <p>From mountain gorillas to the source of the Nile, discover the beauty of Uganda.</p>
+      <a href="explore.html" class="btn">Explore All Places →</a>
+    </div>
   </section>
-  <section>
-    <h2>Why Visit Uganda?</h2>
-    <p>From mountain gorillas to the Source of the Nile, Uganda has it all.</p>
+
+  <section class="intro">
+    <h2>Welcome to Uganda</h2>
+    <p>Uganda is home to over 1,000 bird species, mountain gorillas, tree-climbing lions, the Rwenzori Mountains, Lake Victoria, and the warmest people in Africa. Start your journey here.</p>
   </section>
-  <section>
-    <h2>Featured Places</h2>
-    <div id="places-grid"></div>
+
+  <section class="highlights">
+    <h2>Top Highlights</h2>
+    <div class="card-grid">
+      <article class="card">
+        <img src="images/bwindi.webp" alt="Bwindi Impenetrable Forest" loading="lazy" width="400" height="250">
+        <h3>Bwindi Impenetrable Forest</h3>
+        <p>Home to almost half of the world's mountain gorillas. A once-in-a-lifetime trek.</p>
+        <a href="explore.html">Learn More</a>
+      </article>
+      <article class="card">
+        <img src="images/murchison.webp" alt="Murchison Falls" loading="lazy" width="400" height="250">
+        <h3>Murchison Falls</h3>
+        <p>Watch the mighty Nile squeeze through a 7-meter gorge and explode into a waterfall.</p>
+        <a href="explore.html">Learn More</a>
+      </article>
+      <article class="card">
+        <img src="images/queen-elizabeth.webp" alt="Queen Elizabeth National Park" loading="lazy" width="400" height="250">
+        <h3>Queen Elizabeth Park</h3>
+        <p>Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris.</p>
+        <a href="explore.html">Learn More</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="weather">
+    <h2>Current Weather in Kampala</h2>
+    <div id="weather-box">
+      <p>Loading weather...</p>
+    </div>
+  </section>
+
+  <section class="plan">
+    <h2>Plan Your Trip</h2>
+    <p>Want a personalized itinerary? Tell us what you love and we will build your perfect Uganda trip.</p>
+    <form action="thankyou.html" method="get">
+      <label>Name: <input type="text" name="name" required></label>
+      <label>Email: <input type="email" name="email" required></label>
+      <label>What do you want to see?
+        <select name="interest">
+          <option value="gorillas">Gorillas</option>
+          <option value="safari">Safari</option>
+          <option value="mountains">Mountains</option>
+          <option value="culture">Culture</option>
+          <option value="birds">Birds</option>
+        </select>
+      </label>
+      <button type="submit">Plan My Trip</button>
+    </form>
   </section>
 </main>
+
 <footer>
-  <p>&copy; <span id="year"></span> Visit Uganda | <a href="attributions.html">Attributions</a></p>
-  <p id="lastModified"></p>
+  <p>&copy; <span id="currentYear"></span> Atukunda Jacob | WDD 231 Final Project</p>
+  <p>Explore Uganda - The Pearl of Africa</p>
+  <p><a href="attributions.html">Attributions</a> | Last Modified: <span id="lastModified"></span></p>
 </footer>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('lastModified').textContent = document.lastModified;
-  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
-</script>
 </body>
 </html>
