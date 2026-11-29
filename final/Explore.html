@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Uganda | Explore</title>
+<meta name="description" content="Explore all 15 tourist sites in Uganda.">
+<link rel="stylesheet" href="styles/base.css">
+<script src="scripts/main.js" type="module" defer></script>
+</head>
+<body>
+<header>
+  <h1>Visit Uganda 🇺🇬</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html" class="active">Explore</a>
+    <a href="plan.html">Plan Trip</a>
+  </nav>
+</header>
+<main>
+  <h2>Explore All 15 Places</h2>
+  <label for="filter">Filter by Category:</label>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="Nature">Nature</option>
+    <option value="Wildlife">Wildlife</option>
+    <option value="Adventure">Adventure</option>
+    <option value="Culture">Culture</option>
+    <option value="Relax">Relax</option>
+  </select>
+  <div id="places-grid"></div>
+
+  <dialog id="place-dialog">
+    <div id="dialog-content"></div>
+    <button id="close-dialog">Close ✖</button>
+  </dialog>
+</main>
+<footer><p>&copy; <span id="year"></span> Visit Uganda | <a href="attributions.html">Attributions</a></p></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
