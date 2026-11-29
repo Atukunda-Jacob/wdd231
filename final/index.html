@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Uganda | Home</title>
+<meta name="description" content="Discover the best tourist sites in Uganda - gorillas, Nile, waterfalls and culture.">
+<meta name="author" content="Your Name">
+<link rel="stylesheet" href="styles/base.css">
+<script src="scripts/main.js" type="module" defer></script>
+</head>
+<body>
+<header>
+  <h1>Visit Uganda 🇺🇬</h1>
+  <button id="menu-btn" aria-label="Open menu">☰</button>
+  <nav id="nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="plan.html">Plan Trip</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="images/bwindi.webp" alt="Gorilla in Bwindi Forest" width="1200" height="600" fetchpriority="high">
+    <h2>The Pearl of Africa Awaits You</h2>
+    <p>15 amazing places, one unforgettable trip.</p>
+    <a href="explore.html" class="btn">Explore All Places →</a>
+  </section>
+  <section>
+    <h2>Why Visit Uganda?</h2>
+    <p>From mountain gorillas to the Source of the Nile, Uganda has it all.</p>
+  </section>
+  <section>
+    <h2>Featured Places</h2>
+    <div id="places-grid"></div>
+  </section>
+</main>
+<footer>
+  <p>&copy; <span id="year"></span> Visit Uganda | <a href="attributions.html">Attributions</a></p>
+  <p id="lastModified"></p>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('lastModified').textContent = document.lastModified;
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+</script>
+</body>
+</html>
