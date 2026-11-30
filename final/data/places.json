@@ -1,152 +1,122 @@
 [
   {
-    "id": "bwindi",
+    "id": 1,
     "name": "Bwindi Impenetrable Forest",
-    "region": "Western",
+    "location": "South Western Uganda",
     "category": "Nature",
     "image": "images/bwindi.webp",
-    "description": "Home to almost half of the world's mountain gorillas. Trek through misty forest for a once-in-a-lifetime gorilla encounter.",
-    "price": 700,
-    "rating": 4.9
+    "description": "Home to almost half of the world's mountain gorillas. Best place for gorilla trekking in Uganda."
   },
   {
-    "id": "murchison",
-    "name": "Murchison Falls",
-    "region": "Northern",
+    "id": 2,
+    "name": "Murchison Falls National Park",
+    "location": "North Western Uganda",
     "category": "Nature",
     "image": "images/murchison.webp",
-    "description": "Watch the Nile squeeze through a narrow gorge and explode into a powerful waterfall. Game drives, boat safaris and hiking.",
-    "price": 45,
-    "rating": 4.8
+    "description": "Uganda's largest park. See the powerful Murchison Falls and elephants, lions and giraffes."
   },
   {
-    "id": "queen",
+    "id": 3,
     "name": "Queen Elizabeth National Park",
-    "region": "Western",
+    "location": "Western Uganda",
     "category": "Nature",
     "image": "images/queen.webp",
-    "description": "Famous for tree-climbing lions in Ishasha, Kazinga Channel boat cruise and hundreds of bird species.",
-    "price": 40,
-    "rating": 4.8
+    "description": "Famous for tree-climbing lions, hippos and boat safari on Kazinga Channel."
   },
   {
-    "id": "jinja",
-    "name": "Jinja - Source of the Nile",
-    "region": "Eastern",
-    "category": "Adventure",
-    "image": "images/jinja.webp",
-    "description": "White-water rafting, bungee jumping, kayaking and sunset cruises at the source of the River Nile.",
-    "price": 120,
-    "rating": 4.7
-  },
-  {
-    "id": "bunyonyi",
-    "name": "Lake Bunyonyi",
-    "region": "Western",
-    "category": "Nature",
-    "image": "images/bunyonyi.webp",
-    "description": "Africa's second deepest lake with 29 islands. Canoeing, swimming, birding and relaxing island stays.",
-    "price": 30,
-    "rating": 4.9
-  },
-  {
-    "id": "kampala",
-    "name": "Kampala City Tour",
-    "region": "Central",
-    "category": "Culture",
-    "image": "images/kampala.webp",
-    "description": "Explore Kasubi Tombs, Gaddafi Mosque, Owino Market and the buzzing nightlife of Uganda's capital.",
-    "price": 25,
-    "rating": 4.6
-  },
-  {
-    "id": "rwenzori",
-    "name": "Rwenzori Mountains",
-    "region": "Western",
-    "category": "Adventure",
-    "image": "images/rwenzori.webp",
-    "description": "Hike the legendary Mountains of the Moon - glaciers, alpine lakes and stunning peaks up to 5,109m.",
-    "price": 150,
-    "rating": 4.8
-  },
-  {
-    "id": "kidepo",
+    "id": 4,
     "name": "Kidepo Valley National Park",
-    "region": "Northern",
+    "location": "Karamoja, North Eastern Uganda",
     "category": "Nature",
     "image": "images/kidepo.webp",
-    "description": "Uganda's most remote and wild park. Vast savannah, ostriches, cheetahs and Karamojong culture.",
-    "price": 35,
-    "rating": 4.9
+    "description": "Remote and wild park in Karamoja with cheetahs, ostriches and beautiful valleys."
   },
   {
-    "id": "ssese",
-    "name": "Ssese Islands",
-    "region": "Central",
-    "category": "Nature",
-    "image": "images/ssese.webp",
-    "description": "84 islands on Lake Victoria. White sand beaches, fishing, quad biking and relaxing island resorts.",
-    "price": 50,
-    "rating": 4.7
-  },
-  {
-    "id": "ziwa",
+    "id": 5,
     "name": "Ziwa Rhino Sanctuary",
-    "region": "Central",
+    "location": "Nakasongola, Central Uganda",
     "category": "Nature",
     "image": "images/ziwa.webp",
-    "description": "Track rhinos on foot with rangers. The only place in Uganda to see wild rhinos up close.",
-    "price": 45,
-    "rating": 4.8
+    "description": "The only place in Uganda to see rhinos in the wild on a walking safari."
   },
   {
-    "id": "sipi",
-    "name": "Sipi Falls",
-    "region": "Eastern",
+    "id": 6,
+    "name": "Rwenzori Mountains",
+    "location": "Western Uganda",
     "category": "Adventure",
-    "image": "images/sipi.webp",
-    "description": "Three stunning waterfalls on Mount Elgon. Hiking, abseiling and coffee tours with local farmers.",
-    "price": 20,
-    "rating": 4.8
+    "image": "images/rwenzori.webp",
+    "description": "The Mountains of the Moon. Best for hiking, glaciers and amazing mountain views."
   },
   {
-    "id": "mgahinga",
-    "name": "Mgahinga Gorilla Park",
-    "region": "Western",
-    "category": "Nature",
-    "image": "images/mgahinga.webp",
-    "description": "Golden monkey tracking and gorilla trekking against the backdrop of three volcanoes.",
-    "price": 100,
-    "rating": 4.7
-  },
-  {
-    "id": "entebbe",
-    "name": "Entebbe - Botanical Gardens & Zoo",
-    "region": "Central",
-    "category": "Nature",
-    "image": "images/entebbe.webp",
-    "description": "Relax at Entebbe Botanical Gardens, visit Uganda Wildlife Education Centre and enjoy Lake Victoria beaches.",
-    "price": 15,
-    "rating": 4.6
-  },
-  {
-    "id": "ndere",
-    "name": "Ndere Cultural Centre",
-    "region": "Central",
-    "category": "Culture",
-    "image": "images/ndere.webp",
-    "description": "Traditional dances, drums and food from all tribes of Uganda in one evening performance.",
-    "price": 20,
-    "rating": 4.8
-  },
-  {
-    "id": "mburo",
+    "id": 7,
     "name": "Lake Mburo National Park",
-    "region": "Western",
+    "location": "Mbarara, Western Uganda",
     "category": "Nature",
     "image": "images/mburo.webp",
-    "description": "Walking safaris, horseback riding and boat cruises. See zebras, impalas, hippos and leopards.",
-    "price": 30,
-    "rating": 4.7
+    "description": "Small park near Mbarara. See zebras, impalas and boat ride on Lake Mburo."
+  },
+  {
+    "id": 8,
+    "name": "Mgahinga Gorilla National Park",
+    "location": "Kisoro, South Western Uganda",
+    "category": "Nature",
+    "image": "images/mghahinga.webp",
+    "description": "Home to golden monkeys and gorillas. Volcano hiking with beautiful views."
+  },
+  {
+    "id": 9,
+    "name": "Lake Bunyonyi",
+    "location": "Kabale, South Western Uganda",
+    "category": "Water",
+    "image": "images/bunyonyi.webp",
+    "description": "One of Africa's deepest lakes with 29 islands. Best for canoeing and relaxing."
+  },
+  {
+    "id": 10,
+    "name": "Ssese Islands",
+    "location": "Lake Victoria, Central Uganda",
+    "category": "Water",
+    "image": "images/ssese.webp",
+    "description": "84 islands in Lake Victoria. White sand beaches, swimming and relaxing."
+  },
+  {
+    "id": 11,
+    "name": "Entebbe",
+    "location": "Wakiso, Central Uganda",
+    "category": "Water",
+    "image": "images/entebbe.webp",
+    "description": "On the shore of Lake Victoria. Home to Uganda Wildlife Education Centre and Botanical Gardens."
+  },
+  {
+    "id": 12,
+    "name": "Jinja - Source of the Nile",
+    "location": "Jinja, Eastern Uganda",
+    "category": "Adventure",
+    "image": "images/jinja.webp",
+    "description": "Source of River Nile. Best for white water rafting, bungee jumping and boat rides."
+  },
+  {
+    "id": 13,
+    "name": "Sipi Falls",
+    "location": "Kapchorwa, Eastern Uganda",
+    "category": "Adventure",
+    "image": "images/sipi.webp",
+    "description": "Three beautiful waterfalls on Mount Elgon. Best for hiking and coffee tours."
+  },
+  {
+    "id": 14,
+    "name": "Kasubi Tombs",
+    "location": "Kampala, Central Uganda",
+    "category": "Culture",
+    "image": "images/kasubi.webp",
+    "description": "UNESCO World Heritage Site in Kampala. Burial place of Buganda Kings."
+  },
+  {
+    "id": 15,
+    "name": "Ndere Cultural Centre",
+    "location": "Kampala, Central Uganda",
+    "category": "Culture",
+    "image": "images/ndere.webp",
+    "description": "Best place to see traditional Ugandan dances, music, food and culture in Kampala."
   }
 ]
