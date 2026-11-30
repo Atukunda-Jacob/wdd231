@@ -3,80 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Explore Uganda | Explore</title>
-<meta name="description" content="Explore 15 amazing places in Uganda.">
-<meta name="author" content="Atukunda Jacob">
+<title>Explore Uganda - Explore Uganda</title>
+<link rel="stylesheet" href="css/style.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;line-height:1.6;color:#222;background:#f8f8f8}
-header{background:#006400;color:#fff;padding:15px 20px;display:flex;align-items:center;gap:15px}
-header h1{font-size:28px} header p{color:#FFD700;font-weight:bold}
-nav{background:#FFD700;padding:12px 20px;display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#000;text-decoration:none;font-weight:bold;padding:5px 10px}
-nav a.active{background:#000;color:#FFD700;border-radius:5px}
-main{max-width:1100px;margin:0 auto;padding:20px}
-section{background:#fff;padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-h2{color:#006400;margin-bottom:12px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-select,input{padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-button{background:#006400;color:#fff;border:none;padding:12px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
-.card-grid{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:700px){.card-grid{grid-template-columns:1fr 1fr 1fr}}
-.card{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff}
-.card img{width:100%;height:180px;object-fit:cover;display:block}
-.card div{padding:15px} .card h3{color:#006400;margin-bottom:8px}
-.badge{display:inline-block;background:#FFD700;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
-footer{background:#111;color:#fff;text-align:center;padding:25px}
-footer a{color:#FFD700}
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f8f8f8}
+header{background:#0a5c36;color:#fff;padding:15px;text-align:center}
+nav a{color:#fff;margin:0 10px;text-decoration:none;font-weight:bold}
+h1{text-align:center}
+.filters{text-align:center;margin:15px}
+.filters button{padding:8px 15px;margin:5px;border:none;background:#0a5c36;color:#fff;border-radius:5px;cursor:pointer}
+.filters button:hover{background:#e67e22}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card div{padding:15px}
+.card h3{margin:0 0 5px}
+.card p{margin:5px 0;color:#555}
+.price{color:#0a5c36;font-weight:bold}
+footer{text-align:center;padding:15px;background:#0a5c36;color:#fff}
 </style>
 </head>
 <body>
-<header><div style="font-size:40px">🇺🇬</div><div><h1>Explore Uganda</h1><p>The Pearl of Africa</p></div></header>
-<nav><a href="index.html">Home</a><a href="explore.html" class="active">Explore</a><a href="attributions.html">Attributions</a></nav>
-<main>
-<section>
-<h2>Explore Uganda - 15 Amazing Places</h2>
-<p>Filter by category or search by name.</p><br>
-<div class="controls">
-<label>Category: <select id="category"><option value="All">All</option><option value="Nature">Nature</option><option value="Wildlife">Wildlife</option><option value="Adventure">Adventure</option><option value="Culture">Culture</option><option value="Relax">Relax</option></select></label>
-<label>Search: <input type="text" id="search" placeholder="e.g. Bwindi"></label>
-<button onclick="filterPlaces()">Filter</button>
+<header>
+<h2>🇺🇬 Explore Uganda</h2>
+<nav><a href="index.html">Home</a> <a href="explore.html">Explore</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="booking.html">Book Now</a></nav>
+</header>
+
+<h1>Explore Uganda's Top Destinations</h1>
+<div class="filters">
+<button onclick="filterPlaces('All')">All</button>
+<button onclick="filterPlaces('Nature')">Nature</button>
+<button onclick="filterPlaces('Adventure')">Adventure</button>
+<button onclick="filterPlaces('Culture')">Culture</button>
+<button onclick="filterPlaces('City')">City</button>
 </div>
-<div id="count"></div><br>
-<div class="card-grid" id="grid"></div>
-</section>
-</main>
-<footer><p>&copy; 2026 Atukunda Jacob | WDD 231 Final Project</p><p><a href="attributions.html">Attributions</a></p></footer>
+
+<div class="grid" id="grid"></div>
+
+<footer>© 2026 Explore Uganda. All rights reserved.</footer>
+
 <script>
-const places=[
-{name:"Bwindi Impenetrable Forest",cat:"Nature",desc:"Home to almost half of the world's mountain gorillas. A once-in-a-lifetime trek.",img:"images/bwindi.webp"},
-{name:"Murchison Falls",cat:"Nature",desc:"Watch the mighty Nile squeeze through a 7-meter gorge and explode into a waterfall.",img:"images/murchison.webp"},
-{name:"Queen Elizabeth National Park",cat:"Wildlife",desc:"Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris.",img:"images/queen.webp"},
-{name:"Kidepo Valley National Park",cat:"Wildlife",desc:"Remote wilderness with cheetahs, ostriches and stunning savannah views.",img:"images/kidepo.webp"},
-{name:"Ziwa Rhino Sanctuary",cat:"Wildlife",desc:"Track white rhinos on foot with expert rangers.",img:"images/ziwa.webp"},
-{name:"Rwenzori Mountains",cat:"Nature",desc:"Mountains of the Moon - snow-capped peaks, glaciers and alpine lakes.",img:"images/rwenzori.webp"},
-{name:"Lake Mburo National Park",cat:"Wildlife",desc:"Close to Kampala. Zebras, impalas, hippos and beautiful lake safaris.",img:"images/mburo.webp"},
-{name:"Mgahinga Gorilla National Park",cat:"Nature",desc:"Home to golden monkeys, gorillas and the Virunga volcanoes.",img:"images/mghahinga.webp"},
-{name:"Lake Bunyonyi",cat:"Relax",desc:"Beautiful terraced hills and 29 islands. Perfect for canoeing and relaxation.",img:"images/bunyonyi.webp"},
-{name:"Ssese Islands",cat:"Relax",desc:"84 islands on Lake Victoria with white sand beaches and calm water.",img:"images/ssese.webp"},
-{name:"Entebbe - Lake Victoria",cat:"Relax",desc:"Beaches, botanical gardens and sunset boat cruises.",img:"images/entebbe.webp"},
-{name:"Jinja - Adventure Town",cat:"Adventure",desc:"The adventure capital of East Africa on the banks of the Nile.",img:"images/jinja.webp"},
-{name:"Sipi Falls",cat:"Adventure",desc:"Three stunning waterfalls on Mt. Elgon with coffee tours and hiking.",img:"images/sipi.webp"},
-{name:"Kampala City",cat:"Culture",desc:"Uganda's vibrant capital - markets, Kasubi Tombs, temples and nightlife.",img:"images/kampala.webp"},
-{name:"Ndere Cultural Centre",cat:"Culture",desc:"Traditional music, dance and food from all tribes of Uganda.",img:"images/ndere.webp"}
+const places = [
+{name:"Bwindi Impenetrable Forest", cat:"Nature", desc:"Home to almost half of the world's mountain gorillas.", loc:"South Western Uganda", price:700, img:"images/bwindi.webp"},
+{name:"Murchison Falls National Park", cat:"Nature", desc:"Uganda's largest park, famous for the powerful Murchison Falls.", loc:"North Western Uganda", price:80, img:"images/murchison-falls.jpg"},
+{name:"Queen Elizabeth National Park", cat:"Nature", desc:"Famous for tree-climbing lions and the Kazinga Channel.", loc:"Western Uganda", price:80, img:"images/queen-elizabeth.jpg"},
+{name:"Kidepo Valley National Park", cat:"Nature", desc:"Remote wilderness with stunning savannah and wildlife.", loc:"North Eastern Uganda", price:80, img:"images/kidepo.jpg"},
+{name:"Ziwa Rhino Sanctuary", cat:"Nature", desc:"The only place in Uganda to see rhinos in the wild.", loc:"Central Uganda - Nakasongola", price:50, img:"images/ziwa.jpg"},
+{name:"Rwenzori Mountains", cat:"Adventure", desc:"The Mountains of the Moon - snow-capped peaks and hiking.", loc:"Western Uganda", price:100, img:"images/rwenzori.jpg"},
+{name:"Lake Mburo National Park", cat:"Nature", desc:"Small park famous for zebras, impalas and boat safaris.", loc:"Western Uganda - Near Mbarara", price:40, img:"images/lake-mburo.jpg"},
+{name:"Mgahinga Gorilla National Park", cat:"Nature", desc:"Home to mountain gorillas and golden monkeys.", loc:"South Western Uganda", price:600, img:"images/mgahinga.jpg"},
+{name:"Lake Bunyonyi", cat:"Nature", desc:"Beautiful lake with 29 islands - perfect for canoeing.", loc:"South Western Uganda - Kabale", price:30, img:"images/bunyonyi.jpg"},
+{name:"Ssese Islands", cat:"Nature", desc:"84 islands on Lake Victoria - beaches and relaxation.", loc:"Central Uganda - Lake Victoria", price:40, img:"images/ssese.jpg"},
+{name:"Entebbe - Lake Victoria", cat:"City", desc:"Botanical gardens, beaches and the airport town.", loc:"Central Uganda", price:20, img:"images/entebbe.jpg"},
+{name:"Jinja - Adventure Town", cat:"Adventure", desc:"Source of the Nile - white water rafting and bungee jumping.", loc:"Eastern Uganda", price:50, img:"images/jinja.jpg"},
+{name:"Sipi Falls", cat:"Adventure", desc:"Three stunning waterfalls on the slopes of Mt Elgon.", loc:"Eastern Uganda - Kapchorwa", price:30, img:"images/sipi.jpg"},
+{name:"Kampala City", cat:"City", desc:"Uganda's vibrant capital - markets, nightlife and culture.", loc:"Central Uganda", price:0, img:"images/kampala.jpg"},
+{name:"Ndere Cultural Centre", cat:"Culture", desc:"Traditional dances, music and cultural performances.", loc:"Kampala, Central Uganda", price:25, img:"images/ndere.jpg"}
 ];
+
 function show(list){
-  document.getElementById('count').innerHTML="<b>Showing "+list.length+" places</b>";
-  document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><img src="${p.img}" alt="${p.name}"><div><span class="badge">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p></div></article>`).join('');
+document.getElementById('grid').innerHTML = list.map(p=> `<article class="card"><img src="${p.img}" alt="${p.name}"><div><h3>${p.name}</h3><p>📍 ${p.loc}</p><p>${p.desc}</p><p class="price">💰 $${p.price}</p><p><small>${p.cat}</small></p></div></article>`).join('');
 }
-function filterPlaces(){
-  let c=document.getElementById('category').value;
-  let s=document.getElementById('search').value.toLowerCase();
-  let filtered=places.filter(p=>(c==="All"||p.cat===c)&&p.name.toLowerCase().includes(s));
-  show(filtered);
+
+function filterPlaces(c){
+if(c==='All'){ show(places); } else { show(places.filter(p=>p.cat===c)); }
 }
-document.getElementById('category').addEventListener('change',filterPlaces);
-document.getElementById('search').addEventListener('input',filterPlaces);
 show(places);
 </script>
 </body>
