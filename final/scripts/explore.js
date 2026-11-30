@@ -7,3 +7,12 @@ if (menuBtn) {
     nav.classList.toggle("open");
   });
 }
+const form = document.getElementById("trip-form");
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const park = document.getElementById("park").value;
+    document.getElementById("form-message").textContent = `Thank you, ${name}! We will help you plan your trip to ${park}.`;
+  });
+}
