@@ -1,87 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Uganda - Bwindi, Murchison & Queen Elizabeth</title>
-  <meta name="description" content="Explore Uganda's best places - Bwindi Forest, Murchison Falls and Queen Elizabeth National Park.">
-  <meta name="author" content="Atukunda Jacob">
-
-  <!-- Favicon -->
-  <link rel="icon" href="images/favicon.ico">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Explore Uganda - Bwindi, Murchison & Queen Elizabeth">
-  <meta property="og:description" content="Discover Uganda's best national parks, waterfalls and wildlife. Plan your visit to the Pearl of Africa today.">
-  <meta property="og:image" content="https://Atukunda-Jacob.github.io/wdd231/final/images/bwindi.webp">
-  <meta property="og:url" content="https://Atukunda-Jacob.github.io/wdd231/final/explore.html">
-  <meta property="og:type" content="website">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- CSS - 2 files -->
-  <link rel="stylesheet" href="styles/normalize.css">
-  <link rel="stylesheet" href="styles/explore.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Uganda's National Parks | Visit Uganda</title>
+<meta name="description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks in Uganda. Plan your safari, see gorillas, lions, and elephants.">
+<meta name="author" content="Atukunda Jacob">
+<link rel="icon" href="images/favicon.ico">
+<meta property="og:title" content="Explore Uganda's National Parks | Visit Uganda">
+<meta property="og:description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks. Plan your Uganda safari today.">
+<meta property="og:image" content="https://atukundajacob.github.io/wdd231/final/images/bwindi.webp">
+<meta property="og:url" content="https://atukundajacob.github.io/wdd231/final/explore.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/normalize.css">
+<link rel="stylesheet" href="styles/explore.css">
 </head>
 <body>
+<header>
+<div class="logo">Visit Uganda</div>
+<button id="menu" aria-label="Open menu">☰</button>
+<nav>
+<a href="index.html">Home</a>
+<a href="explore.html" class="active">Explore</a>
+<a href="plan.html">Plan Your Trip</a>
+</nav>
+</header>
 
-  <header>
-    <a href="index.html" class="logo">Explore Uganda</a>
-    <button id="menu-btn" aria-label="Open menu">&#9776;</button>
-    <nav id="main-nav">
-      <a href="index.html">Home</a>
-      <a href="explore.html" class="active">Explore</a>
-      <a href="plan.html">Plan Trip</a>
-    </nav>
-  </header>
+<main>
+<h1>Explore Uganda's National Parks</h1>
+<p>Uganda is called the Pearl of Africa. Discover three of its most famous national parks, from mountain gorillas to waterfalls and tree-climbing lions.</p>
 
-  <main>
-    <h1>Explore Uganda</h1>
-    <p class="intro">Discover the Pearl of Africa - gorillas, waterfalls, lions and beautiful lakes.</p>
+<section class="parks">
+<article class="park-card">
+<img src="images/bwindi.webp" alt="Bwindi Impenetrable Forest with mountain gorillas" loading="lazy" width="600" height="400">
+<h2>Bwindi Impenetrable Forest</h2>
+<p>Home to almost half of the world's mountain gorillas. Trek through misty forest for a once-in-a-lifetime gorilla encounter.</p>
+<p><strong>Best for:</strong> Gorilla trekking</p>
+<p><strong>Location:</strong> South-West Uganda</p>
+<a href="plan.html">Plan Your Visit</a>
+</article>
 
-    <section class="places">
-      <article class="card">
-        <img src="images/bwindi.webp" alt="Bwindi Impenetrable Forest with mountain gorillas" loading="lazy" width="600" height="400">
-        <h2>Bwindi Impenetrable Forest</h2>
-        <p>Home to almost half of the world's mountain gorillas. Trek through misty forest for a once-in-a-lifetime gorilla encounter.</p>
-        <p class="location">Location: South Western Uganda</p>
-        <a href="plan.html" class="btn">Plan Visit</a>
-      </article>
+<article class="park-card">
+<img src="images/murchison.webp" alt="Murchison Falls waterfall on the Nile River" loading="lazy" width="600" height="400">
+<h2>Murchison Falls National Park</h2>
+<p>Uganda's largest park. Watch the Nile squeeze through a narrow gorge and explode into Murchison Falls, then take a boat safari to see elephants, hippos, and crocodiles.</p>
+<p><strong>Best for:</strong> Waterfalls and boat safaris</p>
+<p><strong>Location:</strong> North-West Uganda</p>
+<a href="plan.html">Plan Your Visit</a>
+</article>
 
-      <article class="card">
-        <img src="images/murchison.webp" alt="Murchison Falls waterfall on the Nile River" loading="lazy" width="600" height="400">
-        <h2>Murchison Falls</h2>
-        <p>See the mighty River Nile squeeze through a narrow gorge and drop 43 metres. Uganda's largest national park.</p>
-        <p class="location">Location: North Western Uganda</p>
-        <a href="plan.html" class="btn">Plan Visit</a>
-      </article>
+<article class="park-card">
+<img src="images/queen.webp" alt="Queen Elizabeth National Park with lions and elephants" loading="lazy" width="600" height="400">
+<h2>Queen Elizabeth National Park</h2>
+<p>Famous for tree-climbing lions in Ishasha, herds of elephants, and boat cruises on the Kazinga Channel with hundreds of hippos.</p>
+<p><strong>Best for:</strong> Lions and boat cruises</p>
+<p><strong>Location:</strong> Western Uganda</p>
+<a href="plan.html">Plan Your Visit</a>
+</article>
+</section>
 
-      <article class="card">
-        <img src="images/queen.webp" alt="Queen Elizabeth National Park with elephants and lions" loading="lazy" width="600" height="400">
-        <h2>Queen Elizabeth National Park</h2>
-        <p>Famous for tree-climbing lions in Ishasha, elephants, hippos and boat safaris on Kazinga Channel.</p>
-        <p class="location">Location: Western Uganda</p>
-        <a href="plan.html" class="btn">Plan Visit</a>
-      </article>
-    </section>
+<section>
+<h2>Which Park Should You Visit?</h2>
+<ul>
+<li><strong>Love gorillas?</strong> Go to Bwindi.</li>
+<li><strong>Love waterfalls?</strong> Go to Murchison Falls.</li>
+<li><strong>Love lions?</strong> Go to Queen Elizabeth.</li>
+</ul>
+</section>
+</main>
 
-    <section class="visit-info">
-      <h2>Best Time To Visit</h2>
-      <p>June to September and December to February are the best months for trekking and safaris - less rain and easier roads.</p>
-      <button id="learn-more-btn">Learn More Tips</button>
-      <p id="tips-text" class="hidden">Carry rain gear, book gorilla permits early, and travel with a local guide for the best experience.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Explore Uganda | WDD 231 Final Project</p>
-    <p><a href="https://youtu.be/3-LwqWnXJFM">Video Presentation</a></p>
-    <p id="lastModified"></p>
-  </footer>
-
-  <script src="scripts/explore.js" defer></script>
+<footer>
+<p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+<p>Last Modified: <span id="lastModified"></span></p>
+<p><a href="https://youtu.be/YOUR_VIDEO_LINK">Project Video</a></p>
+</footer>
+<script src="scripts/explore.js" defer></script>
 </body>
 </html>
