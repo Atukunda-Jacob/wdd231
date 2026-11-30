@@ -16,8 +16,9 @@ h1{font-size:2rem;margin-bottom:.5rem;color:#0b3d2e}
 .park-card p{margin:.6rem 0}
 .park-card a{display:inline-block;margin-top:.5rem;background:#0b3d2e;color:#fff;text-decoration:none;padding:.5rem 1rem;border-radius:6px}
 .choose{margin-top:2rem;background:#fff8e1;padding:1.2rem;border-radius:12px}
-.choose h2{margin-bottom:.6rem}
+.choose h2{margin-bottom:.6rem;margin-top:1rem}
 .choose li{margin:.4rem 0}
+.choose input,.choose select,.choose button{padding:.5rem;font-size:1rem}
 footer{background:#0b3d2e;color:#fff;text-align:center;padding:1.5rem;margin-top:2rem}
 footer a{color:#f2b705}
 @media(max-width:700px){
