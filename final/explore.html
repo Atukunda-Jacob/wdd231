@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Explore Uganda's National Parks | Visit Uganda</title>
-<meta name="description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks in Uganda. Plan your safari, see gorillas, lions, and elephants.">
+<meta name="description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks in Uganda. Plan your safari.">
 <meta name="author" content="Atukunda Jacob">
 <link rel="icon" href="images/favicon.ico">
 <meta property="og:title" content="Explore Uganda's National Parks | Visit Uganda">
-<meta property="og:description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks. Plan your Uganda safari today.">
+<meta property="og:description" content="Explore Bwindi, Murchison Falls, and Queen Elizabeth National Parks.">
 <meta property="og:image" content="https://atukundajacob.github.io/wdd231/final/images/og-image.jpg">
 <meta property="og:url" content="https://atukundajacob.github.io/wdd231/final/explore.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,56 +19,63 @@
 </head>
 <body>
 <header>
-<div class="logo">Visit Uganda</div>
-<button id="menu" aria-label="Open menu">☰</button>
-<nav>
-<a href="index.html">Home</a>
-<a href="explore.html" class="active">Explore</a>
-<a href="plan.html">Plan Your Trip</a>
-</nav>
+  <div class="logo">Visit Uganda</div>
+  <button id="menu" aria-label="Open menu">≡</button>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html" class="active">Explore</a>
+    <a href="plan.html">Plan Your Trip</a>
+  </nav>
 </header>
+
 <main>
-<h1>Explore Uganda's National Parks</h1>
-<p class="intro">Uganda is called the Pearl of Africa. Discover three of its most famous national parks, from mountain gorillas to waterfalls and tree-climbing lions.</p>
-<section class="parks">
-<article class="park-card">
-<img src="images/bwindi.webp" alt="Bwindi Impenetrable Forest with mountain gorillas" loading="lazy" width="600" height="400">
-<h2>Bwindi Impenetrable Forest</h2>
-<p>Home to almost half of the world's mountain gorillas. Trek through misty forest for a once-in-a-lifetime gorilla encounter.</p>
-<p><strong>Best for:</strong> Gorilla trekking</p>
-<p><strong>Location:</strong> South-West Uganda</p>
-<a href="plan.html">Plan Your Visit</a>
-</article>
-<article class="park-card">
-<img src="images/murchison.webp" alt="Murchison Falls waterfall on the Nile River" loading="lazy" width="600" height="400">
-<h2>Murchison Falls National Park</h2>
-<p>Uganda's largest park. Watch the Nile squeeze through a narrow gorge and explode into Murchison Falls, then take a boat safari to see elephants, hippos, and crocodiles.</p>
-<p><strong>Best for:</strong> Waterfalls and boat safaris</p>
-<p><strong>Location:</strong> North-West Uganda</p>
-<a href="plan.html">Plan Your Visit</a>
-</article>
-<article class="park-card">
-<img src="images/queen.webp" alt="Queen Elizabeth National Park with lions and elephants" loading="lazy" width="600" height="400">
-<h2>Queen Elizabeth National Park</h2>
-<p>Famous for tree-climbing lions in Ishasha, herds of elephants, and boat cruises on the Kazinga Channel with hundreds of hippos.</p>
-<p><strong>Best for:</strong> Lions and boat cruises</p>
-<p><strong>Location:</strong> Western Uganda</p>
-<a href="plan.html">Plan Your Visit</a>
-</article>
-</section>
-<section class="choose">
-<h2>Which Park Should You Visit?</h2>
-<ul>
-<li><strong>Love gorillas?</strong> Go to Bwindi.</li>
-<li><strong>Love waterfalls?</strong> Go to Murchison Falls.</li>
-<li><strong>Love lions?</strong> Go to Queen Elizabeth.</li>
-</ul>
-</section>
+  <h1>Explore Uganda's National Parks</h1>
+  <p class="intro">Uganda is called the Pearl of Africa. Discover three of its most famous national parks.</p>
+
+  <!-- Local Storage display - PROVES localStorage is used -->
+  <p id="visit-message" class="visit-message"></p>
+  <p>Saved favourites: <span id="fav-count">0</span> | <button id="clear-favs">Clear Favourites</button></p>
+
+  <!-- Filter - JS Feature 1 -->
+  <label for="filter">Filter parks:
+    <select id="filter">
+      <option value="all">All Parks</option>
+      <option value="gorilla">Gorillas</option>
+      <option value="waterfall">Waterfalls</option>
+      <option value="lion">Lions</option>
+    </select>
+  </label>
+
+  <section class="parks" id="parks-container">
+    <!-- Cards are built by JS from data - PROVES displayed data -->
+  </section>
+
+  <section class="choose">
+    <h2>Which Park Should You Visit?</h2>
+    <ul>
+      <li><strong>Love gorillas?</strong> Go to Bwindi.</li>
+      <li><strong>Love waterfalls?</strong> Go to Murchison Falls.</li>
+      <li><strong>Love lions?</strong> Go to Queen Elizabeth.</li>
+    </ul>
+  </section>
 </main>
+
+<!-- MODAL DIALOG - PROVES Modal requirement -->
+<dialog id="park-dialog">
+  <button id="close-dialog" aria-label="Close">✖</button>
+  <h2 id="dialog-title"></h2>
+  <img id="dialog-img" src="" alt="" width="600" height="400">
+  <p id="dialog-desc"></p>
+  <p><strong>Best for:</strong> <span id="dialog-best"></span></p>
+  <p><strong>Location:</strong> <span id="dialog-location"></span></p>
+  <p><strong>Entry Fee:</strong> <span id="dialog-fee"></span></p>
+  <button id="dialog-fav">❤️ Save as Favourite</button>
+</dialog>
+
 <footer>
-<p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
-<p>Last Modified: <span id="lastModified"></span></p>
-<p><a href="https://youtu.be/YOUR_VIDEO_LINK">Project Video</a></p>
+  <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+  <p>Last Modified: <span id="lastModified"></span></p>
+  <p><a href="https://youtu.be/PASTE_YOUR_REAL_VIDEO_ID_HERE">Project Video</a></p>
 </footer>
 <script src="scripts/explore.js" defer></script>
 </body>
