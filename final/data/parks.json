@@ -1,17 +1,17 @@
 [
-  {
-    "name": "Bwindi Impenetrable Forest",
-    "best": "Gorilla trekking",
-    "location": "South-West Uganda"
-  },
-  {
-    "name": "Murchison Falls National Park",
-    "best": "Waterfalls and boat safaris",
-    "location": "North-West Uganda"
-  },
-  {
-    "name": "Queen Elizabeth National Park",
-    "best": "Lions and boat cruises",
-    "location": "Western Uganda"
-  }
+  { "name": "Bwindi Impenetrable Forest", "best": "Gorilla trekking", "location": "South-West Uganda", "image": "images/bwindi.webp" },
+  { "name": "Murchison Falls National Park", "best": "Waterfalls and safaris", "location": "North-West Uganda", "image": "images/murchison.webp" },
+  { "name": "Queen Elizabeth National Park", "best": "Tree-climbing lions", "location": "Western Uganda", "image": "images/queen.webp" },
+  { "name": "Lake Bunyonyi", "best": "Canoeing and relaxation", "location": "South-West Uganda", "image": "images/bunyonyi.webp" },
+  { "name": "Mgahinga Gorilla National Park", "best": "Gorilla tracking and hiking", "location": "South-West Uganda", "image": "images/mghahinga.webp" },
+  { "name": "Kibale Forest National Park", "best": "Chimpanzee tracking", "location": "Western Uganda", "image": "images/kampala.webp" },
+  { "name": "Rwenzori Mountains", "best": "Mountain climbing", "location": "Western Uganda", "image": "images/rwenzori.webp" },
+  { "name": "Kidepo Valley National Park", "best": "Wildlife safaris", "location": "North-East Uganda", "image": "images/kidepo.webp" },
+  { "name": "Lake Mburo National Park", "best": "Game drives and boat rides", "location": "Western Uganda", "image": "images/mburo.webp" },
+  { "name": "Sipi Falls", "best": "Hiking and waterfalls", "location": "Eastern Uganda", "image": "images/sipi.webp" },
+  { "name": "Ssese Islands", "best": "Beaches and island tours", "location": "Lake Victoria", "image": "images/ssese.webp" },
+  { "name": "Ziwa Rhino Sanctuary", "best": "Rhino tracking", "location": "Central Uganda", "image": "images/ziwa.webp" },
+  { "name": "Jinja - Source of the Nile", "best": "White-water rafting", "location": "Eastern Uganda", "image": "images/jinja.webp" },
+  { "name": "Entebbe", "best": "Botanical gardens and beaches", "location": "Central Uganda", "image": "images/entebbe.webp" },
+  { "name": "Kampala City Tour", "best": "Cultural tours and markets", "location": "Central Uganda", "image": "images/kampala.webp" }
 ]
