@@ -1,4 +1,4 @@
-// ===== MENU - matches YOUR html: id="menu" =====
+// ===== MENU - matches YOUR explore.html =====
 const menuBtn = document.getElementById("menu");
 const nav = document.querySelector("header nav");
 if (menuBtn && nav) {
@@ -14,7 +14,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const modEl = document.getElementById("lastModified");
 if (modEl) modEl.textContent = document.lastModified;
 
-// ===== PARKS DATA =====
+// ===== PARKS - QUEEN ELIZABETH FIXED =====
 const parks = [
   {
     name: "Bwindi Impenetrable Forest",
@@ -40,7 +40,7 @@ const parks = [
     name: "Queen Elizabeth National Park",
     category: "lion",
     desc: "Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris.",
-    img: "images/queen-elizabeth.webp",
+    img: "images/queen-elizabeth.jpg",
     alt: "Queen Elizabeth National Park",
     best: "Tree-Climbing Lions",
     location: "Western Uganda",
@@ -54,19 +54,17 @@ const favCount = document.getElementById("fav-count");
 const filter = document.getElementById("filter");
 const visitMsg = document.getElementById("visit-message");
 
-// Visit message
 if (visitMsg) {
-  let visits = Number(localStorage.getItem("uganda-visits")) || 0;
-  visits++;
-  localStorage.setItem("uganda-visits", visits);
-  visitMsg.textContent = visits === 1 ? "Welcome! This is your first visit." : `Welcome back! Visit #${visits}`;
+  let v = Number(localStorage.getItem("uganda-visits")) || 0;
+  v++;
+  localStorage.setItem("uganda-visits", v);
+  visitMsg.textContent = v === 1 ? "Welcome! This is your first visit." : `Welcome back! Visit #${v}`;
 }
 
 function updateFavCount() {
   if (favCount) favCount.textContent = favs.length;
 }
 
-// ===== DIALOG / MODAL =====
 const dialog = document.getElementById("park-dialog");
 const dialogTitle = document.getElementById("dialog-title");
 const dialogImg = document.getElementById("dialog-img");
@@ -81,7 +79,7 @@ let currentPark = null;
 function openDialog(park) {
   currentPark = park;
   if (dialogTitle) dialogTitle.textContent = park.name;
-  if (dialogImg) { dialogImg.src = park.img; dialogImg.alt = park.alt; }
+  if (dialogImg) { dialogImg.src = park.img; dialogImg.alt = park.alt; dialogImg.onerror = function(){ this.onerror=null; this.src='images/murchison.webp'; }; }
   if (dialogDesc) dialogDesc.textContent = park.desc;
   if (dialogBest) dialogBest.textContent = park.best;
   if (dialogLocation) dialogLocation.textContent = park.location;
@@ -93,24 +91,20 @@ function openDialog(park) {
 if (closeBtn) closeBtn.addEventListener("click", () => { if (dialog) dialog.close(); });
 if (dialogFav) dialogFav.addEventListener("click", () => {
   if (!currentPark) return;
-  if (favs.includes(currentPark.name)) {
-    favs = favs.filter(f => f !== currentPark.name);
-  } else {
-    favs.push(currentPark.name);
-  }
+  if (favs.includes(currentPark.name)) favs = favs.filter(f => f !== currentPark.name);
+  else favs.push(currentPark.name);
   localStorage.setItem("uganda-favs", JSON.stringify(favs));
   updateFavCount();
   dialogFav.textContent = favs.includes(currentPark.name) ? "❤️ Saved" : "♡ Save as Favourite";
   render(filter ? filter.value : "all");
 });
 
-// ===== RENDER PARKS =====
 function render(filterValue) {
   if (!container) return;
   const shown = filterValue === "all" ? parks : parks.filter(p => p.category === filterValue);
   container.innerHTML = shown.map(p => `
     <article class="card">
-      <img src="${p.img}" alt="${p.alt}" loading="lazy" width="400" height="250">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy" width="400" height="250" onerror="this.onerror=null; this.src='images/murchison.webp';">
       <h3>${p.name}</h3>
       <p>${p.desc}</p>
       <button class="view-btn" data-name="${p.name}">View Details</button>
@@ -128,11 +122,8 @@ function render(filterValue) {
   container.querySelectorAll(".fav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-name");
-      if (favs.includes(name)) {
-        favs = favs.filter(f => f !== name);
-      } else {
-        favs.push(name);
-      }
+      if (favs.includes(name)) favs = favs.filter(f => f !== name);
+      else favs.push(name);
       localStorage.setItem("uganda-favs", JSON.stringify(favs));
       updateFavCount();
       render(filter ? filter.value : "all");
