@@ -28,7 +28,7 @@ if (favEl) {
   favEl.textContent = favs.length === 0 ? "You have not saved any park yet. Go to Explore and tap ♡ Save." : `You have saved ${favs.length} park(s).`;
 }
 
-// ===== HIGHLIGHTS - QUEEN ELIZABETH FIXED =====
+// ===== HIGHLIGHTS =====
 const highlights = [
   {
     name: "Bwindi Impenetrable Forest",
@@ -43,7 +43,7 @@ const highlights = [
   {
     name: "Queen Elizabeth National Park",
     desc: "Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris.",
-    img: "images/queen-elizabeth.jpg"
+    img: "images/queen.webp"
   }
 ];
 
@@ -51,7 +51,7 @@ const highlightsBox = document.getElementById("highlights");
 if (highlightsBox) {
   highlightsBox.innerHTML = highlights.map(p => `
     <article class="card">
-      <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="250" onerror="this.onerror=null; this.src='images/murchison.webp';">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" width="400" height="250">
       <h3>${p.name}</h3>
       <p>${p.desc}</p>
     </article>
