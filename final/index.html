@@ -1,76 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Uganda | Pearl of Africa</title>
-<meta name="description" content="Visit Uganda - the Pearl of Africa. Discover gorillas, waterfalls, lions, and safaris. Plan your trip today.">
-<meta name="author" content="Atukunda Jacob">
-<link rel="icon" href="images/favicon.ico">
-<meta property="og:title" content="Visit Uganda | Pearl of Africa">
-<meta property="og:description" content="Visit Uganda - gorillas, waterfalls, lions and safaris. Plan your trip today.">
-<meta property="og:image" content="https://atukundajacob.github.io/wdd231/final/images/og-image.jpg">
-<meta property="og:url" content="https://atukundajacob.github.io/wdd231/final/index.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/normalize.css">
-<link rel="stylesheet" href="styles/explore.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Uganda - gorillas, safaris, Nile, mountains and lakes. Plan your trip to Uganda.">
+  <meta name="author" content="Atukunda-jacob">
+  <title>Explore Uganda | Home</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/index.js" defer></script>
 </head>
 <body>
+
 <header>
-  <div class="logo">Visit Uganda</div>
-  <button id="menu" aria-label="Open menu">≡</button>
-  <nav>
+  <h1>Explore Uganda</h1>
+  <button id="menu-button" aria-label="Open menu">☰</button>
+  <nav id="primary-nav">
     <a href="index.html" class="active">Home</a>
     <a href="explore.html">Explore</a>
     <a href="plan.html">Plan Your Trip</a>
+    <a href="about.html">About</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Welcome to Uganda - The Pearl of Africa</h1>
-    <p class="intro">Uganda is home to mountain gorillas, the source of the Nile, tree-climbing lions, and friendly people.</p>
-    <p id="visit-message" class="visit-message"></p>
-    <a class="cta" href="plan.html">Plan Your Trip →</a>
-  </section>
-
-  <h2>Top Highlights</h2>
-  <!-- Cards built by JS - proves Displayed Data -->
-  <section class="parks" id="highlights"></section>
-
-  <section class="choose">
-    <h2>Why Visit Uganda?</h2>
-    <div class="why-grid">
-      <article><h3>🦍 Gorillas</h3><p>Almost half of the world's mountain gorillas live in Bwindi.</p></article>
-      <article><h3>💧 Nile</h3><p>See the source of the Nile in Jinja and Murchison Falls.</p></article>
-      <article><h3>🦁 Lions</h3><p>Find tree-climbing lions in Queen Elizabeth National Park.</p></article>
-    </div>
+    <h2>Discover the Pearl of Africa</h2>
+    <p>From gorilla trekking in Bwindi to the mighty Murchison Falls — Uganda is waiting for you.</p>
+    <p><a href="explore.html" class="btn">Explore Destinations →</a></p>
+    <p><a href="plan.html" class="btn">Plan Your Trip →</a></p>
+    <p id="visit-message"></p>
   </section>
 
   <section>
-    <h2>Your Saved Favourites</h2>
-    <p>You have saved <strong><span id="fav-count">0</span></strong> park(s) on the Explore page.</p>
-    <a href="explore.html">See All Parks →</a>
+    <h2>Top Highlights</h2>
+    <div id="highlights"></div>
+  </section>
+
+  <section>
+    <h2>Why Visit Uganda?</h2>
+    <ul>
+      <li>🦍 Mountain Gorillas — Bwindi Impenetrable Forest</li>
+      <li>🦁 Tree-Climbing Lions — Queen Elizabeth National Park</li>
+      <li>🌊 Source of the Nile — Jinja</li>
+      <li>🏔️ Rwenzori Mountains — Mountains of the Moon</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Your Favourites</h2>
+    <p id="fav-count">You have saved 0 park(s) to favourites.</p>
+    <p><a href="explore.html">Go to Explore to save parks ❤️</a></p>
   </section>
 </main>
 
-<!-- MODAL -->
-<dialog id="home-dialog">
-  <button id="close-dialog" aria-label="Close">✖</button>
-  <h2 id="dialog-title"></h2>
-  <img id="dialog-img" src="" alt="" width="600" height="400">
-  <p id="dialog-desc"></p>
-  <p><strong>Best for:</strong> <span id="dialog-best"></span></p>
-  <a href="plan.html">Plan a Trip to This Park →</a>
-</dialog>
-
 <footer>
-  <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+  <p>&copy; <span id="currentyear"></span> Explore Uganda | Atukunda-jacob</p>
   <p>Last Modified: <span id="lastModified"></span></p>
-  <p><a href="https://youtu.be/PASTE_YOUR_REAL_VIDEO_ID_HERE">Project Video</a></p>
 </footer>
-<script src="scripts/index.js" defer></script>
+
 </body>
 </html>
