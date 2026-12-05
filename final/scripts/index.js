@@ -30,6 +30,7 @@ async function loadHighlights() {
 
     box.innerHTML = parks.slice(0, 3).map(p => `
       <article class="card">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
         <h3>${p.name}</h3>
         <p><strong>Best for:</strong> ${p.best}</p>
         <p><strong>Location:</strong> ${p.location}</p>
