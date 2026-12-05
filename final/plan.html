@@ -1,119 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plan Your Trip to Uganda | Visit Uganda</title>
-<meta name="description" content="Plan your trip to Uganda. Find the best time to visit, costs, permits, and tips for your safari.">
-<meta name="author" content="Atukunda Jacob">
-<link rel="icon" href="images/favicon.ico">
-<meta property="og:title" content="Plan Your Trip to Uganda | Visit Uganda">
-<meta property="og:description" content="Plan your trip to Uganda - best time, costs, permits and safari tips.">
-<meta property="og:image" content="https://atukundajacob.github.io/wdd231/final/images/og-image.jpg">
-<meta property="og:url" content="https://atukundajacob.github.io/wdd231/final/plan.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/normalize.css">
-<link rel="stylesheet" href="styles/explore.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your trip to Uganda - choose your park, date and interests.">
+  <meta name="author" content="Atukunda Jacoba">
+  <title>Plan Your Trip | Explore Uganda</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/plan.js" defer></script>
 </head>
 <body>
+
 <header>
-  <div class="logo">Visit Uganda</div>
-  <button id="menu" aria-label="Open menu">≡</button>
+  <h1>Explore Uganda</h1>
   <nav>
     <a href="index.html">Home</a>
     <a href="explore.html">Explore</a>
     <a href="plan.html" class="active">Plan Your Trip</a>
+    <a href="about.html">About</a>
   </nav>
 </header>
 
 <main>
-  <h1>Plan Your Trip to Uganda</h1>
-  <p class="intro">Planning is easy. Here is what you need to know before you travel.</p>
-  <p id="visit-message" class="visit-message"></p>
+  <h2>Plan Your Trip</h2>
+  <p>Tell us your dream trip and we will help you plan it. Fill in the form below.</p>
 
-  <!-- GRID LAYOUT - fixes Layouts -->
-  <section class="plan-grid">
-    <article>
-      <h2>Best Time to Visit</h2>
-      <p>June to September and December to February are dry and best for gorilla trekking and safaris.</p>
-      <button class="details-btn" data-info="best">More Details</button>
-    </article>
-    <article>
-      <h2>What You Need</h2>
-      <ul>
-        <li>Passport and visa</li>
-        <li>Gorilla permit for Bwindi - book early</li>
-        <li>Yellow fever vaccination</li>
-        <li>Comfortable hiking shoes</li>
-      </ul>
-      <button class="details-btn" data-info="need">More Details</button>
-    </article>
-    <article>
-      <h2>Estimated Costs</h2>
-      <ul>
-        <li>Gorilla permit: $800</li>
-        <li>Park entrance: $40 per day</li>
-        <li>Boat safari: $30</li>
-      </ul>
-      <button class="details-btn" data-info="cost">More Details</button>
-    </article>
-  </section>
+  <form method="get" action="plan.html" class="plan-form">
+    <label for="name">Full Name: *</label>
+    <input type="text" id="name" name="name" placeholder="e.g. Atukunda Jacoba" required>
 
-  <section class="form-section">
-    <h2>Ask Us a Question / Plan Your Trip</h2>
-    <!-- FORM - method GET + action = REQUIRED for rubric -->
-    <form id="trip-form" method="get" action="form-action.html">
-      <label for="name">Your Name:</label>
-      <input type="text" id="name" name="name" required autocomplete="name">
+    <label for="email">Email: *</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
 
-      <label for="email">Your Email:</label>
-      <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <label for="park">Choose Park / Destination: *</label>
+    <select id="park" name="park" required>
+      <option value="">-- Select a destination --</option>
+      <option value="Bwindi Impenetrable Forest">Bwindi Impenetrable Forest</option>
+      <option value="Murchison Falls National Park">Murchison Falls National Park</option>
+      <option value="Queen Elizabeth National Park">Queen Elizabeth National Park</option>
+      <option value="Lake Bunyonyi">Lake Bunyonyi</option>
+      <option value="Mgahinga Gorilla National Park">Mgahinga Gorilla National Park</option>
+      <option value="Kibale Forest National Park">Kibale Forest National Park</option>
+      <option value="Rwenzori Mountains">Rwenzori Mountains</option>
+      <option value="Kidepo Valley National Park">Kidepo Valley National Park</option>
+      <option value="Lake Mburo National Park">Lake Mburo National Park</option>
+      <option value="Sipi Falls">Sipi Falls</option>
+      <option value="Ssese Islands">Ssese Islands</option>
+      <option value="Ziwa Rhino Sanctuary">Ziwa Rhino Sanctuary</option>
+      <option value="Jinja - Source of the Nile">Jinja - Source of the Nile</option>
+      <option value="Entebbe">Entebbe</option>
+      <option value="Kampala City Tour">Kampala City Tour</option>
+    </select>
 
-      <label for="park">Park You Want to Visit:</label>
-      <select id="park" name="park">
-        <option value="Bwindi">Bwindi</option>
-        <option value="Murchison Falls">Murchison Falls</option>
-        <option value="Queen Elizabeth">Queen Elizabeth</option>
-      </select>
+    <label for="date">Travel Date: *</label>
+    <input type="date" id="date" name="date" required>
 
-      <label for="date">Planned Travel Date:</label>
-      <input type="date" id="date" name="date" required>
+    <label for="travelers">Number of Travelers: *</label>
+    <input type="number" id="travelers" name="travelers" min="1" max="20" value="1" required>
 
-      <label for="travelers">Number of Travelers:</label>
-      <input type="number" id="travelers" name="travelers" min="1" max="20" value="2" required>
+    <label for="interest">Main Interest:</label>
+    <select id="interest" name="interest">
+      <option value="Gorilla Trekking">Gorilla Trekking</option>
+      <option value="Safari">Safari</option>
+      <option value="Hiking">Hiking</option>
+      <option value="Beach / Relaxation">Beach / Relaxation</option>
+      <option value="Cultural Tour">Cultural Tour</option>
+      <option value="White-water Rafting">White-water Rafting</option>
+    </select>
 
-      <fieldset>
-        <legend>What are you most interested in?</legend>
-        <label><input type="radio" name="interest" value="Gorilla Trekking" checked> Gorilla Trekking</label>
-        <label><input type="radio" name="interest" value="Safari"> Safari</label>
-        <label><input type="radio" name="interest" value="Boat Cruise"> Boat Cruise</label>
-      </fieldset>
+    <label for="message">Your Message:</label>
+    <textarea id="message" name="message" rows="4" placeholder="Tell us what you want to experience..."></textarea>
 
-      <label><input type="checkbox" name="newsletter" value="Yes"> Send me Uganda travel tips</label>
+    <button type="submit">Submit My Trip</button>
+  </form>
 
-      <label for="message">Your Message / Questions:</label>
-      <textarea id="message" name="message" rows="4" placeholder="Tell us about your dream trip..."></textarea>
-
-      <button type="submit">Send My Trip Plan</button>
-    </form>
-    <p id="form-message"></p>
-  </section>
+  <div id="form-results"></div>
 </main>
 
-<!-- MODAL -->
-<dialog id="plan-dialog">
-  <button id="close-dialog" aria-label="Close">✖</button>
-  <h2 id="dialog-title"></h2>
-  <p id="dialog-desc"></p>
-</dialog>
-
 <footer>
-  <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+  <p>&copy; <span id="currentyear"></span> Explore Uganda | Atukunda Jacoba</p>
   <p>Last Modified: <span id="lastModified"></span></p>
-  <p><a href="https://youtu.be/PASTE_YOUR_REAL_VIDEO_ID_HERE">Project Video</a></p>
 </footer>
-<script src="scripts/plan.js" defer></script>
+
 </body>
 </html>
