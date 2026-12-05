@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Visit Uganda | Pearl of Africa</title>
-<meta name="description" content="Visit Uganda - the Pearl of Africa. Discover gorillas, waterfalls, lions, and safaris. Plan your trip to Uganda today.">
+<meta name="description" content="Visit Uganda - the Pearl of Africa. Discover gorillas, waterfalls, lions, and safaris. Plan your trip today.">
 <meta name="author" content="Atukunda Jacob">
 <link rel="icon" href="images/favicon.ico">
 <meta property="og:title" content="Visit Uganda | Pearl of Africa">
@@ -19,43 +19,58 @@
 </head>
 <body>
 <header>
-<div class="logo">Visit Uganda</div>
-<button id="menu" aria-label="Open menu">☰</button>
-<nav>
-<a href="index.html" class="active">Home</a>
-<a href="explore.html">Explore</a>
-<a href="plan.html">Plan Your Trip</a>
-</nav>
+  <div class="logo">Visit Uganda</div>
+  <button id="menu" aria-label="Open menu">≡</button>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="plan.html">Plan Your Trip</a>
+  </nav>
 </header>
+
 <main>
-<h1>Welcome to Uganda - The Pearl of Africa</h1>
-<p class="intro">Uganda is home to mountain gorillas, the source of the Nile, tree-climbing lions, and friendly people. Start your adventure here.</p>
-<section class="parks">
-<article class="park-card">
-<img src="images/bwindi.webp" alt="Bwindi Impenetrable Forest with mountain gorillas" loading="lazy" width="600" height="400">
-<h2>See Gorillas</h2>
-<p>Trek in Bwindi Forest to meet mountain gorillas up close.</p>
-<a href="explore.html">Explore Parks</a>
-</article>
-<article class="park-card">
-<img src="images/murchison.webp" alt="Murchison Falls waterfall on the Nile River" loading="lazy" width="600" height="400">
-<h2>See Waterfalls</h2>
-<p>Feel the power of Murchison Falls on the River Nile.</p>
-<a href="explore.html">Explore Parks</a>
-</article>
-<article class="park-card">
-<img src="images/queen.webp" alt="Queen Elizabeth National Park with lions and elephants" loading="lazy" width="600" height="400">
-<h2>See Lions</h2>
-<p>Find tree-climbing lions in Queen Elizabeth National Park.</p>
-<a href="explore.html">Explore Parks</a>
-</article>
-</section>
+  <section class="hero">
+    <h1>Welcome to Uganda - The Pearl of Africa</h1>
+    <p class="intro">Uganda is home to mountain gorillas, the source of the Nile, tree-climbing lions, and friendly people.</p>
+    <p id="visit-message" class="visit-message"></p>
+    <a class="cta" href="plan.html">Plan Your Trip →</a>
+  </section>
+
+  <h2>Top Highlights</h2>
+  <!-- Cards built by JS - proves Displayed Data -->
+  <section class="parks" id="highlights"></section>
+
+  <section class="choose">
+    <h2>Why Visit Uganda?</h2>
+    <div class="why-grid">
+      <article><h3>🦍 Gorillas</h3><p>Almost half of the world's mountain gorillas live in Bwindi.</p></article>
+      <article><h3>💧 Nile</h3><p>See the source of the Nile in Jinja and Murchison Falls.</p></article>
+      <article><h3>🦁 Lions</h3><p>Find tree-climbing lions in Queen Elizabeth National Park.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your Saved Favourites</h2>
+    <p>You have saved <strong><span id="fav-count">0</span></strong> park(s) on the Explore page.</p>
+    <a href="explore.html">See All Parks →</a>
+  </section>
 </main>
+
+<!-- MODAL -->
+<dialog id="home-dialog">
+  <button id="close-dialog" aria-label="Close">✖</button>
+  <h2 id="dialog-title"></h2>
+  <img id="dialog-img" src="" alt="" width="600" height="400">
+  <p id="dialog-desc"></p>
+  <p><strong>Best for:</strong> <span id="dialog-best"></span></p>
+  <a href="plan.html">Plan a Trip to This Park →</a>
+</dialog>
+
 <footer>
-<p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
-<p>Last Modified: <span id="lastModified"></span></p>
-<p><a href="https://youtu.be/YOUR_VIDEO_LINK">Project Video</a></p>
+  <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+  <p>Last Modified: <span id="lastModified"></span></p>
+  <p><a href="https://youtu.be/PASTE_YOUR_REAL_VIDEO_ID_HERE">Project Video</a></p>
 </footer>
-<script src="scripts/explore.js" defer></script>
+<script src="scripts/index.js" defer></script>
 </body>
 </html>
