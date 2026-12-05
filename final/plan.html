@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan Your Trip to Uganda | Visit Uganda</title>
-<meta name="description" content="Plan your trip to Uganda. Find the best time to visit, costs, permits, and tips for gorilla trekking and safaris.">
+<meta name="description" content="Plan your trip to Uganda. Find the best time to visit, costs, permits, and tips for your safari.">
 <meta name="author" content="Atukunda Jacob">
 <link rel="icon" href="images/favicon.ico">
 <meta property="og:title" content="Plan Your Trip to Uganda | Visit Uganda">
@@ -19,55 +19,101 @@
 </head>
 <body>
 <header>
-<div class="logo">Visit Uganda</div>
-<button id="menu" aria-label="Open menu">☰</button>
-<nav>
-<a href="index.html">Home</a>
-<a href="explore.html">Explore</a>
-<a href="plan.html" class="active">Plan Your Trip</a>
-</nav>
+  <div class="logo">Visit Uganda</div>
+  <button id="menu" aria-label="Open menu">≡</button>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="plan.html" class="active">Plan Your Trip</a>
+  </nav>
 </header>
+
 <main>
-<h1>Plan Your Trip to Uganda</h1>
-<p class="intro">Planning is easy. Here is what you need to know before you travel.</p>
-<section class="choose">
-<h2>Best Time to Visit</h2>
-<p>June to September and December to February are dry and best for gorilla trekking and safaris.</p>
-<h2>What You Need</h2>
-<ul>
-<li>Passport and visa</li>
-<li>Gorilla permit for Bwindi - book early</li>
-<li>Yellow fever vaccination</li>
-<li>Comfortable hiking shoes</li>
-</ul>
-<h2>Estimated Costs</h2>
-<ul>
-<li>Gorilla permit: $800</li>
-<li>Park entrance: $40 per day</li>
-<li>Boat safari: $30</li>
-</ul>
-</section>
-<section class="choose">
-<h2>Ask Us a Question</h2>
-<form id="trip-form">
-<label for="name">Your Name:</label><br>
-<input type="text" id="name" name="name" required><br><br>
-<label for="park">Park You Want to Visit:</label><br>
-<select id="park" name="park">
-<option value="Bwindi">Bwindi</option>
-<option value="Murchison Falls">Murchison Falls</option>
-<option value="Queen Elizabeth">Queen Elizabeth</option>
-</select><br><br>
-<button type="submit">Send</button>
-</form>
-<p id="form-message"></p>
-</section>
+  <h1>Plan Your Trip to Uganda</h1>
+  <p class="intro">Planning is easy. Here is what you need to know before you travel.</p>
+  <p id="visit-message" class="visit-message"></p>
+
+  <!-- GRID LAYOUT - fixes Layouts -->
+  <section class="plan-grid">
+    <article>
+      <h2>Best Time to Visit</h2>
+      <p>June to September and December to February are dry and best for gorilla trekking and safaris.</p>
+      <button class="details-btn" data-info="best">More Details</button>
+    </article>
+    <article>
+      <h2>What You Need</h2>
+      <ul>
+        <li>Passport and visa</li>
+        <li>Gorilla permit for Bwindi - book early</li>
+        <li>Yellow fever vaccination</li>
+        <li>Comfortable hiking shoes</li>
+      </ul>
+      <button class="details-btn" data-info="need">More Details</button>
+    </article>
+    <article>
+      <h2>Estimated Costs</h2>
+      <ul>
+        <li>Gorilla permit: $800</li>
+        <li>Park entrance: $40 per day</li>
+        <li>Boat safari: $30</li>
+      </ul>
+      <button class="details-btn" data-info="cost">More Details</button>
+    </article>
+  </section>
+
+  <section class="form-section">
+    <h2>Ask Us a Question / Plan Your Trip</h2>
+    <!-- FORM - method GET + action = REQUIRED for rubric -->
+    <form id="trip-form" method="get" action="form-action.html">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" required autocomplete="name">
+
+      <label for="email">Your Email:</label>
+      <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+
+      <label for="park">Park You Want to Visit:</label>
+      <select id="park" name="park">
+        <option value="Bwindi">Bwindi</option>
+        <option value="Murchison Falls">Murchison Falls</option>
+        <option value="Queen Elizabeth">Queen Elizabeth</option>
+      </select>
+
+      <label for="date">Planned Travel Date:</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="travelers">Number of Travelers:</label>
+      <input type="number" id="travelers" name="travelers" min="1" max="20" value="2" required>
+
+      <fieldset>
+        <legend>What are you most interested in?</legend>
+        <label><input type="radio" name="interest" value="Gorilla Trekking" checked> Gorilla Trekking</label>
+        <label><input type="radio" name="interest" value="Safari"> Safari</label>
+        <label><input type="radio" name="interest" value="Boat Cruise"> Boat Cruise</label>
+      </fieldset>
+
+      <label><input type="checkbox" name="newsletter" value="Yes"> Send me Uganda travel tips</label>
+
+      <label for="message">Your Message / Questions:</label>
+      <textarea id="message" name="message" rows="4" placeholder="Tell us about your dream trip..."></textarea>
+
+      <button type="submit">Send My Trip Plan</button>
+    </form>
+    <p id="form-message"></p>
+  </section>
 </main>
+
+<!-- MODAL -->
+<dialog id="plan-dialog">
+  <button id="close-dialog" aria-label="Close">✖</button>
+  <h2 id="dialog-title"></h2>
+  <p id="dialog-desc"></p>
+</dialog>
+
 <footer>
-<p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
-<p>Last Modified: <span id="lastModified"></span></p>
-<p><a href="https://youtu.be/YOUR_VIDEO_LINK">Project Video</a></p>
+  <p>&copy; <span id="currentyear"></span> Atukunda Jacob | Visit Uganda | WDD 231 Final Project</p>
+  <p>Last Modified: <span id="lastModified"></span></p>
+  <p><a href="https://youtu.be/PASTE_YOUR_REAL_VIDEO_ID_HERE">Project Video</a></p>
 </footer>
-<script src="scripts/explore.js" defer></script>
+<script src="scripts/plan.js" defer></script>
 </body>
 </html>
