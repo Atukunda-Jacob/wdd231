@@ -14,7 +14,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const modEl = document.getElementById("lastModified");
 if (modEl) modEl.textContent = document.lastModified;
 
-// ===== PARKS - QUEEN ELIZABETH FIXED =====
+// ===== PARKS =====
 const parks = [
   {
     name: "Bwindi Impenetrable Forest",
@@ -40,7 +40,7 @@ const parks = [
     name: "Queen Elizabeth National Park",
     category: "lion",
     desc: "Famous for tree-climbing lions, elephants, and Kazinga Channel boat safaris.",
-    img: "images/queen-elizabeth.jpg",
+    img: "images/queen.webp",
     alt: "Queen Elizabeth National Park",
     best: "Tree-Climbing Lions",
     location: "Western Uganda",
@@ -79,7 +79,7 @@ let currentPark = null;
 function openDialog(park) {
   currentPark = park;
   if (dialogTitle) dialogTitle.textContent = park.name;
-  if (dialogImg) { dialogImg.src = park.img; dialogImg.alt = park.alt; dialogImg.onerror = function(){ this.onerror=null; this.src='images/murchison.webp'; }; }
+  if (dialogImg) { dialogImg.src = park.img; dialogImg.alt = park.alt; }
   if (dialogDesc) dialogDesc.textContent = park.desc;
   if (dialogBest) dialogBest.textContent = park.best;
   if (dialogLocation) dialogLocation.textContent = park.location;
@@ -104,7 +104,7 @@ function render(filterValue) {
   const shown = filterValue === "all" ? parks : parks.filter(p => p.category === filterValue);
   container.innerHTML = shown.map(p => `
     <article class="card">
-      <img src="${p.img}" alt="${p.alt}" loading="lazy" width="400" height="250" onerror="this.onerror=null; this.src='images/murchison.webp';">
+      <img src="${p.img}" alt="${p.alt}" loading="lazy" width="400" height="250">
       <h3>${p.name}</h3>
       <p>${p.desc}</p>
       <button class="view-btn" data-name="${p.name}">View Details</button>
